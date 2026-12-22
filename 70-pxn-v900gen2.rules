@@ -1,0 +1,5 @@
+# PXN V900 Gen2 (LiteStar 36e6:4005)
+# Sin zona muerta ni filtro en volante y pedales (requiere el paquete "joystick")
+ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_JOYSTICK}=="1", ATTRS{idVendor}=="36e6", ATTRS{idProduct}=="4005", RUN+="/usr/bin/evdev-joystick --evdev /dev/input/%k --deadzone 0 --fuzz 0"
+# Acceso hidraw para el usuario de la sesion (algunos juegos con Proton/Wine)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="36e6", ATTRS{idProduct}=="4005", MODE="0660", TAG+="uaccess"
